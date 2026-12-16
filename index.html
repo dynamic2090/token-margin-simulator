@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare monthly AI token costs and calculate the margin on each SaaS subscription after API and payment fees.">
+  <title>TokenMargin — AI API Cost &amp; SaaS Margin Simulator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%233952ed'/%3E%3Cpath d='m6 29 4-11h6l-4 11zm9 0 6-17h6l-6 17zm9 0 7-21h6l-7 21z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body spellcheck="false">
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.4A9 9 0 0 1 9.6 3.4a9 9 0 1 0 11 11Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5M10 7l2.6-2.6a5 5 0 0 1 7 7L17 14M7 10l-2.6 2.6a5 5 0 0 0 7 7L14 17"/></symbol>
+      <symbol id="i-input" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A8.5 8.5 0 1 1 5 17"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 6h9m-9 5h14M7 16h6" stroke-width="2.2"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1L21 6.5a1.5 1.5 0 0 0 0-2L19.5 3a1.5 1.5 0 0 0-2 0L5 15.5 4 20Z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-18 5h18m-11-5v11"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" stroke-width="2.5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3m-10 0 1 15h12l1-15m-9 5v5m4-5v5"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 20V4L4 8m12-4v16l4-4"/></symbol>
+      <symbol id="i-custom" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+      <linearGradient id="gem" x1="0" y1=".9" x2=".85" y2=".05"><stop stop-color="#9860de"/><stop offset=".47" stop-color="#407ffa"/><stop offset="1" stop-color="#52c2ff"/></linearGradient>
+      <symbol id="i-google" viewBox="0 0 24 24"><path fill="url(#gem)" stroke="none" d="M11.5.8q.5-1.5 1 0 1.6 9.1 10.7 10.7 1.5.5 0 1-9.1 1.6-10.7 10.7-.5 1.5-1 0Q9.9 14.1.8 12.5q-1.5-.5 0-1Q9.9 9.9 11.5.8Z"/></symbol>
+      <symbol id="i-anthropic" viewBox="0 0 24 24"><path d="M12 1.6v20.8M1.6 12h20.8M6.8 3l10.4 18M3 6.8l18 10.4M3 17.2 21 6.8M6.8 21 17.2 3" stroke-width="2.7"/></symbol>
+      <symbol id="i-openai" viewBox="0 0 30 30">
+        <g stroke-width="2.05" stroke-linejoin="round">
+          <path id="loop" d="M10.8 17.42V8.96a6.84 6.84 0 0 1 13.02-2.91"/>
+          <use href="#loop" transform="rotate(60 15 15)"/><use href="#loop" transform="rotate(120 15 15)"/>
+          <use href="#loop" transform="rotate(180 15 15)"/><use href="#loop" transform="rotate(240 15 15)"/>
+          <use href="#loop" transform="rotate(300 15 15)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Resources">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#3855ef"/><path fill="white" d="m5 26 3.8-10h5L10 26zm8 0 5.7-15h5L18 26zm8 0 7.2-19h5L26 26z"/></svg>
+        TokenMargin
+      </div>
+      <div class="navlinks">
+        <a class="free" href="https://goodnews02.gumroad.com/l/b2b-founder-agency-free-starter-kit" target="_blank" rel="noopener">Free Starter Kit →</a>
+        <a class="btn agency" href="https://goodnews02.gumroad.com/l/saas-pricing-unit-economics" target="_blank" rel="noopener">Unlock the Agency Sheet →</a>
+      </div>
+      <div class="languages" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" lang="ko" aria-label="KO — 한국어" aria-pressed="false">KO</button>
+        <button type="button" data-lang="ja" lang="ja" aria-label="JA — 日本語" aria-pressed="false">JA</button>
+      </div>
+      <button id="theme" class="square" aria-label="Dark mode" title="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>AI API Cost &amp; SaaS Margin Simulator</h1>
+        <p>Compare model costs and see how much you keep from each subscription.</p>
+      </div>
+      <div class="tools">
+        <input hidden type="file" id="json-file" accept=".json,application/json">
+        <button class="btn" id="load"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Load JSON</button>
+        <button class="btn" id="save"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Save as JSON</button>
+        <button class="btn primary" id="share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Copy share link</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript in your browser to calculate margins.</noscript>
+    <div class="workspace">
+      <section class="card inputs" aria-labelledby="inputs-title">
+        <div class="heading">
+          <h2 id="inputs-title"><svg class="icon" aria-hidden="true"><use href="#i-input"/></svg>Scenario inputs</h2>
+          <button class="quiet" id="reset-inputs" aria-label="Reset scenario inputs"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+        </div>
+        <div id="fields"></div>
+        <button id="quick" type="button"><span>Monthly net margin</span><strong></strong><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <div class="meta">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>30-day month</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="stored">Saved locally</span></span>
+        </div>
+      </section>
+      <section class="hero" id="summary" aria-labelledby="hero-title" tabindex="-1">
+        <svg class="wave" viewBox="0 0 840 250" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="silk"><stop stop-color="#7fecff" stop-opacity="0"/><stop offset=".36" stop-color="#86e4ff"/><stop offset=".62" stop-color="#bfd5ff"/><stop offset="1" stop-color="#faf2ff"/></linearGradient>
+          </defs>
+          <g id="strands" fill="none" stroke="url(#silk)"></g>
+        </svg>
+        <div class="hero-head">
+          <h2 id="hero-title">Monthly net margin<button class="info" id="explain" aria-label="How net margin is calculated"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></h2>
+          <div class="picker">
+            <span id="provider"></span><span id="active-name"></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            <select id="model" aria-label="Selected model"></select>
+          </div>
+        </div>
+        <div class="figure" aria-live="polite" aria-atomic="true">
+          <strong id="net"></strong><span id="percent"></span>
+        </div>
+        <div class="stats">
+          <div><span>Monthly revenue</span><strong id="revenue"></strong></div>
+          <div><span>Monthly API cost</span><strong id="api"></strong></div>
+          <div><span>Net margin / user</span><strong id="unit-net"></strong></div>
+        </div>
+      </section>
+      <section class="card chart" aria-labelledby="chart-title">
+        <div class="heading">
+          <h2 id="chart-title"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Monthly API cost</h2>
+          <button class="btn small edit" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>Edit prices</button>
+        </div>
+        <div id="bars" role="group" aria-label="Monthly API costs in dollars. Select a model to see its margin."></div>
+        <button id="expand" class="more" aria-expanded="false" aria-controls="bars"><span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+      </section>
+    </div>
+    <section class="card compare" aria-labelledby="compare-title">
+      <div class="heading">
+        <h2 id="compare-title"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Model comparison <span id="count"></span></h2>
+        <div class="actions">
+          <button class="btn small edit" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>Edit prices</button>
+          <button class="btn small primary add" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add model</button>
+        </div>
+      </div>
+      <label class="mobile-sort">Sort by <select id="sort"></select></label>
+      <table id="results" aria-label="Monthly cost and margin by model" aria-describedby="basis">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="basis">Revenue assumes every active user pays. Break-even users are the paying users needed to cover this API bill after fees, keeping total usage fixed. A count above your active users means the plan loses money even if everyone pays.</p>
+    </section>
+    <aside class="promo" aria-label="More planning tools">
+      <div><h2>SaaS Pricing &amp; Unit Economics Calculator</h2><p>Explore pricing tiers, customer acquisition costs and churn in one spreadsheet.</p></div>
+      <div class="actions">
+        <a class="free" href="https://goodnews02.gumroad.com/l/b2b-founder-agency-free-starter-kit" target="_blank" rel="noopener">Free Starter Kit →</a>
+        <a class="btn agency" href="https://goodnews02.gumroad.com/l/saas-pricing-unit-economics" target="_blank" rel="noopener">Export Branded CFO Report →</a>
+      </div>
+    </aside>
+    <footer>
+      <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>No accounts, no cookies, no analytics — everything is calculated locally. Your inputs stay in your browser unless you share them.</span></p>
+      <p>Prices are editable estimates — verify against your provider's latest rate card.</p>
+      <p>Results are planning estimates, not financial advice.</p>
+    </footer>
+  </main>
+  <dialog id="prices" aria-labelledby="prices-title">
+    <div class="dialog-top">
+      <h2 id="prices-title">Model prices</h2>
+      <button class="square close" aria-label="Close prices"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <p>USD per 1M text tokens. Edit any rate to update the simulator instantly. Leave cached input blank to use the regular input rate.</p>
+      <p class="fine">2025–26 list prices include legacy models. Gemini 2.5 Pro uses the ≤200K tier. Cache writes and storage are excluded.</p>
+      <div class="price-actions">
+        <button class="quiet" id="reset-prices"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset prices</button>
+        <button class="btn primary small add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add model</button>
+      </div>
+      <table id="rates" aria-label="Custom Model Price Override">
+        <thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Cached input</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="dialog-end"><span id="live-bill" aria-live="polite"></span><button class="btn primary close">Done</button></div>
+  </dialog>
+  <dialog id="new-model" aria-labelledby="new-title">
+    <form id="custom" autocomplete="off">
+      <div class="dialog-top">
+        <h2 id="new-title">Add a custom model</h2>
+        <button class="square close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <p>Enter prices in USD per 1M tokens.</p>
+        <label>Model name<input type="text" id="custom-name" maxlength="60" required autocomplete="off" autofocus></label>
+        <label>Input<input type="number" id="custom-input" required min="0" max="1000000" step="0.000001" inputmode="decimal"></label>
+        <label>Output<input type="number" id="custom-output" required min="0" max="1000000" step="0.000001" inputmode="decimal"></label>
+        <label>Cached input (optional)<input type="number" id="custom-cache" min="0" max="1000000" step="0.000001" inputmode="decimal" placeholder="Use input rate"></label>
+        <p role="alert" id="custom-error"></p>
+      </div>
+      <div class="dialog-end"><button class="btn close" type="button">Cancel</button><button class="btn primary" type="submit">Add model</button></div>
+    </form>
+  </dialog>
+  <dialog id="notice" aria-labelledby="notice-title">
+    <div class="dialog-top"><h2 id="notice-title"></h2><button class="square close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dialog-body">
+      <p id="message"></p>
+      <textarea id="manual" aria-label="Share link" readonly hidden></textarea>
+    </div>
+    <div class="dialog-end"><button id="cancel" class="btn close">Cancel</button><button id="ok" class="btn primary">OK</button></div>
+  </dialog>
+  <div role="status" id="toast" aria-live="polite"></div>
+</body>
+</html>

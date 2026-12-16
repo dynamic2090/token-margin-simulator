@@ -1,3 +1,5 @@
+**Live demo (free, no signup): https://dynamic2090.github.io/token-margin-simulator/** — runs entirely in your browser.
+
 # TokenMargin — AI API Cost & SaaS Margin Simulator
 
 Use this free calculator to see how much of a subscription remains after text API costs and percentage-based payment fees. All amounts are in US dollars. The month is always 30 days.
